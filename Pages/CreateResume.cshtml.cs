@@ -1,24 +1,20 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 using aspnetWebApp.Models;
 using aspnetWebApp.Data;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authorization;
-using System.Security.Claims;
-using Microsoft.EntityFrameworkCore;
 
 namespace aspnetWebApp.Pages;
+
 [Authorize]
-
-
-
 public class CreateResumeModel : PageModel
 {
-    private readonly ApplicationDbContext _context;
-    public CreateResumeModel(ApplicationDbContext context)
-    {
-        _context=context;
-    }
+    private readonly ApplicationDbContext _db;
+
+    public CreateResumeModel(ApplicationDbContext db) => _db = db;
+
     [BindProperty] public string Name { get; set; } = "";
     [BindProperty] public string Phone { get; set; } = "";
     [BindProperty] public string Email { get; set; } = "";
@@ -32,14 +28,10 @@ public class CreateResumeModel : PageModel
 
     public void OnGet() { }
 
-   public async Task<IActionResult> OnPostAsync()
+    // POST: создание резюме (вызывается из fetch в CreateResume.cshtml)
+    public async Task<IActionResult> OnPostAsync()
     {
-        // Хорошая практика: проверяем, что данные валидны, перед сохранением
-        if (!ModelState.IsValid)
-        {
-            return Page(); // Если есть ошибки, остаемся на той же странице и показываем их
-        }
-        var userId=User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "";
 
         var student = new Student
         {
@@ -52,39 +44,42 @@ public class CreateResumeModel : PageModel
             Format = Format,
             Course = Course,
             BirthDate = BirthDate,
-            Technologies = Technologies,
-            UserId=userId,
+            Technologies = Technologies ?? Array.Empty<string>(),
+            UserId = userId
         };
 
-        _context.Students.Add(student);
-        await _context.SaveChangesAsync();
+        _db.Students.Add(student);
+        await _db.SaveChangesAsync();
 
-        return RedirectToPage("/Index"); 
-        
-        
+        return new JsonResult(student);
     }
 
-    public IActionResult OnGetStudents()
+    // GET: ?handler=Students — список резюме (для Resumes.cshtml)
+    public async Task<IActionResult> OnGetStudentsAsync()
     {
-        var students=_context.Students.ToListAsync();
+        var students = await _db.Students
+            .AsNoTracking()
+            .ToListAsync();
         return new JsonResult(students);
     }
 
-    public async Task<IActionResult> OnPostDelete(int id)
+    // POST: ?handler=Delete&id=5 — удаление с проверкой владельца
+    public async Task<IActionResult> OnPostDeleteAsync(int id)
     {
-        var student= await _context.Students.FindAsync(id);
+        var student = await _db.Students.FindAsync(id);
         if (student == null)
         {
             return new JsonResult(new { success = false, message = "Не найдено" });
         }
+
         var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (student.UserId != currentUserId)
+        if (string.IsNullOrEmpty(currentUserId) || student.UserId != currentUserId)
         {
             return new JsonResult(new { success = false, message = "Нет прав на удаление" });
         }
 
-        _context.Students.Remove(student);
-        await _context.SaveChangesAsync();
+        _db.Students.Remove(student);
+        await _db.SaveChangesAsync();
 
         return new JsonResult(new { success = true });
     }

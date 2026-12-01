@@ -18,25 +18,30 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<Student> Students { get; set; }
 
 
+    
+    public DbSet<Vacancy> Vacancies { get; set; }
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+
         builder.Entity<Student>()
-            .Property(student => student.Technologies)
+            .Property(s => s.Technologies)
             .HasConversion(
-                technologies => JsonSerializer.Serialize(
-                    technologies,
-                    (JsonSerializerOptions?)null
-                ),
-                technologies => JsonSerializer.Deserialize<string[]>(
-                    technologies,
-                    (JsonSerializerOptions?)null
-                ) ?? Array.Empty<string>()
-            );
+                v => JsonSerializer.Serialize(v, (JsonSerializerOptions?)null),
+                v => JsonSerializer.Deserialize<string[]>(v, (JsonSerializerOptions?)null) ?? Array.Empty<string>());
+
         builder.Entity<Student>()
-            .HasOne(student => student.User)
+            .HasOne(s => s.User)
             .WithMany()
-            .HasForeignKey(student => student.UserId)
+            .HasForeignKey(s => s.UserId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        // То же самое для Vacancy — иначе Technologies не сохранится корректно
+        builder.Entity<Vacancy>()
+            .Property(v => v.Technologies)
+            .HasConversion(
+                v => JsonSerializer.Serialize(v, (JsonSerializerOptions?)null),
+                v => JsonSerializer.Deserialize<string[]>(v, (JsonSerializerOptions?)null) ?? Array.Empty<string>());
     }
 }

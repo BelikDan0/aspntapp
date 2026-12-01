@@ -17,7 +17,7 @@ body {
     background-position: center;
     background-repeat: no-repeat;
     background-position: fixed; */
-    background: #97c9ff;
+    background: #d9f6f4;
 }
 html, body {
     height: 100%;
@@ -31,7 +31,7 @@ body {
 
 /* ==================== Навигация ==================== */
 .nav {
-    background-color: rgb(0, 153, 255);
+    background-color: rgb(0, 188, 212);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -41,20 +41,18 @@ body {
     flex-shrink: 0;
     flex-direction: column;      /* ← лого над меню */
     align-items: center;         /* центрируем по горизонтали */
-    gap: 12px; 
-    position: sticky;   /* ← добавь эту строку */
+    gap: 12px;
+    position: sticky;            /* ← добавь эту строку */
     top: 0;
     z-index: 100;
 }
 /* FOOTER */
 .site-footer {
-    background: rgb(0, 153, 255);
+    background: rgb(0, 188, 212);
     color: #ffffff;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin-top: 60px;
     flex-shrink: 0;
-    
-
 }
 
 .footer-container {
@@ -86,10 +84,10 @@ body {
 }
 
 .footer-logo span {
-    color: #0d3b66;
+    color: #004d5a;
 }
 .footer-logo-main span {
-    color: #0d3b66;
+    color: #004d5a;
 }
 
 .footer-logo:hover {
@@ -107,7 +105,7 @@ body {
 .main-text h1 {
     font-size: 38px;
     font-weight: 700;
-    color: #0d3b66;
+    color: #004d5a;
     line-height: 1.25;
     margin-bottom: 22px;
 }
@@ -115,7 +113,7 @@ body {
 .main-text p {
     font-size: 18px;
     line-height: 1.65;
-    color: #2a4a6b;
+    color: #2a6b73;
     max-width: 640px;
     margin: 0 auto 45px;
 }
@@ -141,25 +139,25 @@ body {
 }
 
 .main-btn-primary {
-    background: #0099ff;
+    background: #00bcd4;
     color: #ffffff;
-    box-shadow: 0 6px 20px rgba(0, 153, 255, 0.35);
+    box-shadow: 0 6px 20px rgba(0, 188, 212, 0.35);
 }
 
 .main-btn-primary:hover {
-    background: #0077cc;
+    background: #0097a7;
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0, 153, 255, 0.45);
+    box-shadow: 0 8px 25px rgba(0, 188, 212, 0.45);
 }
 
 .main-btn-outline {
     background: #ffffff;
-    color: #0099ff;
-    border: 2px solid #0099ff;
+    color: #00bcd4;
+    border: 2px solid #00bcd4;
 }
 
 .main-btn-outline:hover {
-    background: #0099ff;
+    background: #00bcd4;
     color: #ffffff;
     transform: translateY(-2px);
 }
@@ -198,7 +196,7 @@ body {
 }
 
 .nav-link:hover {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.2);
 }
 
 /* ==================== Основной контейнер ==================== */
@@ -256,8 +254,8 @@ body {
 .form-group input:focus,
 .form-group select:focus {
     outline: none;
-    border-color: #007bff;
-    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+    border-color: #00bcd4;
+    box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.18);
 }
 
 .form-group select {
@@ -290,7 +288,7 @@ body {
     padding: 13px;
     border: none;
     border-radius: 10px;
-    background: #3898ff;
+    background: #26c6da;
     color: white;
     font-size: 16px;
     cursor: pointer;
@@ -299,7 +297,7 @@ body {
 }
 
 .form-button:hover {
-    background: #0056b3;
+    background: #0097a7;
 }
 
 .clear-form-button {
@@ -307,15 +305,15 @@ body {
     padding: 13px;
     border-radius: 10px;
     background: #ffffff;
-    color: #3898ff;
+    color: #26c6da;
     font-size: 16px;
     cursor: pointer;
-    border: 1px solid #3898ff;
+    border: 1px solid #26c6da;
     transition: 0.4s;
 }
 
 .clear-form-button:hover {
-    background: #ebebeb;
+    background: #e6fbfd;
 }
 
 /* ==================== Статус ==================== */
@@ -355,7 +353,6 @@ body {
 .student-section {
     margin-top: 30px;
     display: block;
-
 }
 
 .student-section h2 {
@@ -364,7 +361,7 @@ body {
 }
 
 #students-list {
-     display: flex;
+    display: flex;
     flex-direction: column;
     gap: 20px;
     max-width: 700px;
@@ -389,7 +386,7 @@ body {
 .student-card-header h2 {
     font-size: 20px;
     margin-bottom: 5px;
-    color: #222;
+    color: #004d5a;
 }
 
 .student-card-header p {
@@ -452,7 +449,7 @@ body {
     margin: 0 auto;
     padding: 40px 20px;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #0d3b66;
+    color: #004d5a;
 }
 
 .about-page h1 {
@@ -464,7 +461,7 @@ body {
 .about-lead {
     font-size: 18px;
     line-height: 1.65;
-    color: #2a4a6b;
+    color: #2a6b73;
     text-align: center;
     margin-bottom: 40px;
 }
@@ -480,7 +477,7 @@ body {
 .about-block h2 {
     font-size: 22px;
     margin-bottom: 10px;
-    color: #0099ff;
+    color: #00bcd4;
 }
 
 .about-block p {
@@ -507,14 +504,14 @@ body {
 
 .resume h1 {
     font-size: 34px;
-    color: #2a4a6b;
+    color: #2a6b73;
     margin-bottom: 12px;
     font-weight: 700;
 }
 
 .resume .resume-lead {
     font-size: 18px;
-    color: #2a4a6b;
+    color: #2a6b73;
     margin-bottom: 24px;
     line-height: 1.5;
 }
@@ -539,15 +536,15 @@ body {
 }
 
 .resume-btn-primary {
-    background: #0099ff;
+    background: #00bcd4;
     color: #ffffff;
-    box-shadow: 0 6px 20px rgba(0, 153, 255, 0.35);
+    box-shadow: 0 6px 20px rgba(0, 188, 212, 0.35);
 }
 
 .resume-btn-primary:hover {
-    background: #0077cc;
+    background: #0097a7;
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0, 153, 255, 0.45);
+    box-shadow: 0 8px 25px rgba(0, 188, 212, 0.45);
 }
 /* ==================== Вакансии: textarea ==================== */
 .form-group textarea {
@@ -566,8 +563,8 @@ body {
 
 .form-group textarea:focus {
     outline: none;
-    border-color: #007bff;
-    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+    border-color: #00bcd4;
+    box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.18);
 }
 
 /* ==================== Вакансии: блок результата ==================== */
@@ -618,7 +615,7 @@ body {
 .vacancy-card-header h2 {
     font-size: 20px;
     margin-bottom: 5px;
-    color: #222;
+    color: #004d5a;
 }
 
 .vacancy-card-header p {
@@ -668,17 +665,17 @@ body {
 .search-panel input[type="text"]:focus,
 .search-panel select:focus {
     outline: none;
-    border-color: #0099ff;
-    box-shadow: 0 0 0 3px rgba(0, 153, 255, 0.15);
+    border-color: #00bcd4;
+    box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.18);
 }
 
 .search-reset {
     height: 42px;
     padding: 0 20px;
-    border: 1px solid #0099ff;
+    border: 1px solid #00bcd4;
     border-radius: 10px;
     background: #ffffff;
-    color: #0099ff;
+    color: #00bcd4;
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
@@ -687,7 +684,7 @@ body {
 }
 
 .search-reset:hover {
-    background: #0099ff;
+    background: #00bcd4;
     color: #ffffff;
 }
 
@@ -722,13 +719,13 @@ body {
 
 .role-block h2 {
     font-size: 22px;
-    color: #0d3b66;
+    color: #004d5a;
     margin-bottom: 10px;
 }
 
 .role-block p {
     font-size: 15px;
-    color: #2a4a6b;
+    color: #2a6b73;
     margin-bottom: 20px;
     text-align: center;
     line-height: 1.5;
@@ -762,7 +759,7 @@ body {
     padding: 12px;
     border: none;
     border-radius: 10px;
-    background: #0099ff;
+    background: #00bcd4;
     color: #fff;
     font-size: 15px;
     font-weight: 600;
@@ -771,7 +768,7 @@ body {
 }
 
 .details-button:hover {
-    background: #0077cc;
+    background: #0097a7;
 }
 
 /* Кнопка удаления рядом — чуть уже */
@@ -786,7 +783,7 @@ body {
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(13, 59, 102, 0.55);
+    background: rgba(0, 77, 90, 0.55);
     display: none;
     justify-content: center;
     align-items: center;
@@ -841,7 +838,7 @@ body {
 
 .modal-header h2 {
     font-size: 24px;
-    color: #0d3b66;
+    color: #004d5a;
     margin-bottom: 6px;
     padding-right: 30px;
 }
@@ -903,10 +900,10 @@ body {
 .edit-button {
     flex: 0 0 auto;
     padding: 12px 18px;
-    border: 2px solid #0099ff;
+    border: 2px solid #00bcd4;
     border-radius: 10px;
     background: #fff;
-    color: #0099ff;
+    color: #00bcd4;
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
@@ -918,7 +915,7 @@ body {
 }
 
 .edit-button:hover {
-    background: #0099ff;
+    background: #00bcd4;
     color: #fff;
 }
 
@@ -984,7 +981,7 @@ body {
 }
 
 .form-container a {
-    color: #0099ff;
+    color: #00bcd4;
     font-weight: 600;
     text-decoration: none;
 }

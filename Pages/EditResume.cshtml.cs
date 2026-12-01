@@ -1,12 +1,20 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 using aspnetWebApp.Models;
 using aspnetWebApp.Data;
 
 namespace aspnetWebApp.Pages;
 
+[Authorize]
 public class EditResumeModel : PageModel
 {
+    private readonly ApplicationDbContext _db;
+
+    public EditResumeModel(ApplicationDbContext db) => _db = db;
+
     [BindProperty] public int Id { get; set; }
     [BindProperty] public string Name { get; set; } = "";
     [BindProperty] public string Phone { get; set; } = "";
@@ -19,48 +27,63 @@ public class EditResumeModel : PageModel
     [BindProperty] public string BirthDate { get; set; } = "";
     [BindProperty] public string[] Technologies { get; set; } = Array.Empty<string>();
 
+    // Для отображения в форме (EditResume.cshtml использует Model.Name и т.д.)
     public Student? Student { get; set; }
 
-   public IActionResult OnGet(int id)
-{
-    Student = StudentStore.GetById(id);
-    if (Student == null) return NotFound();
-
-    Id = id;                     // ← ВАЖНО
-    Name = Student.Name;
-    Phone = Student.Phone;
-    Email = Student.Email;
-    City = Student.City;
-    Speciality = Student.Speciality;
-    Language = Student.Language;
-    Format = Student.Format;
-    Course = Student.Course;
-    BirthDate = Student.BirthDate;
-    Technologies = Student.Technologies;
-
-    return Page();
-}
-
-    public IActionResult OnPost()
+    public async Task<IActionResult> OnGetAsync(int id)
     {
-        var updated = new Student
+        Student = await _db.Students
+            .AsNoTracking()
+            .FirstOrDefaultAsync(s => s.Id == id);
+
+        if (Student == null) return NotFound();
+
+        // Проверка владельца
+        var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrEmpty(currentUserId) || Student.UserId != currentUserId)
+            return Forbid();
+
+        // Заполняем BindProperty-поля, чтобы форма отобразила текущие значения
+        Id = Student.Id;
+        Name = Student.Name;
+        Phone = Student.Phone;
+        Email = Student.Email;
+        City = Student.City;
+        Speciality = Student.Speciality;
+        Language = Student.Language;
+        Format = Student.Format;
+        Course = Student.Course;
+        BirthDate = Student.BirthDate;
+        Technologies = Student.Technologies;
+
+        return Page();
+    }
+
+    public async Task<IActionResult> OnPostAsync()
+    {
+        var student = await _db.Students.FindAsync(Id);
+        if (student == null) return NotFound();
+
+        // Проверка владельца
+        var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrEmpty(currentUserId) || student.UserId != currentUserId)
         {
-            Id = Id,
-            Name = Name,
-            Phone = Phone,
-            Email = Email,
-            City = City,
-            Speciality = Speciality,
-            Language = Language,
-            Format = Format,
-            Course = Course,
-            BirthDate = BirthDate,
-            Technologies = Technologies
-        };
+            return new JsonResult(new { success = false, message = "Нет прав на редактирование" });
+        }
 
-        var ok = StudentStore.Update(updated);
-        if (!ok) return NotFound();
+        student.Name = Name;
+        student.Phone = Phone;
+        student.Email = Email;
+        student.City = City;
+        student.Speciality = Speciality;
+        student.Language = Language;
+        student.Format = Format;
+        student.Course = Course;
+        student.BirthDate = BirthDate;
+        student.Technologies = Technologies ?? Array.Empty<string>();
 
-        return new JsonResult(updated);
+        await _db.SaveChangesAsync();
+
+        return new JsonResult(student);
     }
 }

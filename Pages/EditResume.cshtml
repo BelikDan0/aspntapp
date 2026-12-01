@@ -8,9 +8,9 @@
     <h1>Редактирование резюме</h1>
     <p class="description">Измените данные и сохраните</p>
 
-    <form method="post" asp-page="/EditResume">
-    @Html.AntiForgeryToken()
-    <input type="hidden" asp-for="Id" />
+    <form id="edit-resume-form" method="post" asp-page="/EditResume">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
 
         <div class="form-group">
             <label>Имя-фамилия:</label>
@@ -111,32 +111,55 @@
 </div>
 
 <script>
-    const form = document.querySelector("form");
-    const button = form.querySelector("button[type='submit']");
-    const status = document.querySelector('#status');
+    document.addEventListener("DOMContentLoaded", () => {
+        const form = document.getElementById("edit-resume-form");
+        const button = form.querySelector("button[type='submit']");
+        const status = document.getElementById("status");
 
-    form.addEventListener("submit", async function (event) {
-        event.preventDefault();
-        button.textContent = "Сохранение...";
-        button.disabled = true;
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            event.stopPropagation();
 
-        try {
-            const formData = new FormData(form);
-            const response = await fetch(form.action, { method: "POST", body: formData });
-            if (!response.ok) throw new Error('HTTP ' + response.status);
+            status.textContent = "";
+            status.style.color = "";
+            button.textContent = "Сохранение...";
+            button.disabled = true;
 
-            const data = await response.json();
-            status.style.color = '#2a9d3f';
-            status.textContent = 'Сохранено! Перенаправление...';
+            try {
+                const formData = new FormData(form);
 
-            setTimeout(() => { window.location.href = '/Resumes'; }, 800);
-        } catch (err) {
-            console.error("Ошибка:", err);
-            status.style.color = '#d9534f';
-            status.textContent = "Ошибка при сохранении: " + err.message;
-            button.textContent = "Сохранить";
-        } finally {
-            button.disabled = false;
-        }
+                const response = await fetch(form.action, {
+                    method: "POST",
+                    body: formData,
+                    headers: { "Accept": "application/json" }
+                });
+
+                const contentType = response.headers.get("content-type") || "";
+                if (!response.ok || !contentType.includes("application/json")) {
+                    const text = await response.text();
+                    throw new Error(
+                        `Сервер вернул не JSON (HTTP ${response.status}, ${contentType}). ` +
+                        `Возможно, вы не авторизованы или нет прав на редактирование.`
+                    );
+                }
+
+                const data = await response.json();
+
+                if (data.success === false) {
+                    throw new Error(data.message || "Не удалось сохранить");
+                }
+
+                status.style.color = "#2a9d3f";
+                status.textContent = "Сохранено! Перенаправление...";
+                setTimeout(() => { window.location.href = "/Resumes"; }, 800);
+            } catch (err) {
+                console.error("Ошибка:", err);
+                status.style.color = "#d9534f";
+                status.textContent = "Ошибка при сохранении: " + err.message;
+                button.textContent = "Сохранить";
+            } finally {
+                button.disabled = false;
+            }
+        });
     });
 </script>
