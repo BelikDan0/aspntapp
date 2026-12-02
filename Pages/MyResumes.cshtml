@@ -1,0 +1,163 @@
+@page
+@model MyResumesModel
+
+<div class="resume">
+    <h1>Мои резюме</h1>
+    <p class="resume-lead">Здесь только ваши анкеты. Их видят работодатели в каталоге.</p>
+
+    <div class="resume-actions">
+        <a class="resume-btn resume-btn-primary" asp-page="CreateResume">
+            Создать новое резюме
+        </a>
+    </div>
+
+    <div class="student-section">
+        <div id="my-students-list"></div>
+        <div id="status" class="status"></div>
+    </div>
+
+    <form method="post" style="display:none;">
+        @Html.AntiForgeryToken()
+    </form>
+</div>
+
+<div id="details-modal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-window" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <div id="modal-content"></div>
+    </div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Переменные называем понятно, чтобы не путаться
+        const container = document.getElementById("my-students-list"); // сюда вставляем карточки
+        const status = document.getElementById("status");
+
+        let allStudents = [];
+
+        loadMyStudents();
+
+        async function loadMyStudents() {
+            try {
+                const response = await fetch("?handler=MyStudents", {
+                    headers: { "Accept": "application/json" }
+                });
+                if (!response.ok) throw new Error("HTTP " + response.status);
+                
+                allStudents = await response.json();
+                
+                // Передаем массив в функцию отрисовки
+                renderCards(allStudents);
+            } catch (err) {
+                console.error(err);
+                status.style.color = "#d9534f";
+                status.textContent = "Не удалось загрузить ваши резюме";
+            }
+        }
+
+        // Переименовали в renderCards, чтобы не путать с массивом
+        function renderCards(students) {
+            container.innerHTML = ""; // Очищаем контейнер перед заполнением
+
+            if (!students || students.length === 0) {
+                status.style.color = "#2a6b73";
+                status.textContent = "У вас пока нет резюме. Создайте первое!";
+                return;
+            }
+
+            status.textContent = "";
+
+            students.forEach(student => {
+                const card = document.createElement("div");
+                card.className = "student-card";
+                card.innerHTML = `
+                    <div class="student-card-header">
+                        <div>
+                            <h2>${student.name}</h2>
+                            <p>${student.speciality}</p>
+                        </div>
+                    </div>
+                    <div class="student-info">
+                        <div class="info-item"><span>Город: </span><strong>${student.city ?? ""}</strong></div>
+                        <div class="info-item"><span>Курс: </span><strong>${student.course ?? ""}</strong></div>
+                        <div class="info-item"><span>Технологии: </span><strong>${(student.technologies || []).join(", ")}</strong></div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="details-button" onclick="showDetails(${student.id})">Подробнее</button>
+                        <a class="edit-button" href="/EditResume?id=${student.id}">Редактировать</a>
+                        <button class="delete-button" onclick="deleteStudent(${student.id})">Удалить</button>
+                    </div>
+                `;
+                // Вставляем карточку в контейнер (container, а не list)
+                container.appendChild(card);
+            });
+        }
+
+        // ... (функции showDetails, closeModal, deleteStudent оставляем без изменений)
+        window.showDetails = function (id) {
+            const student = allStudents.find(s => s.id === id);
+            if (!student) return;
+
+            document.getElementById("modal-content").innerHTML = `
+                <div class="modal-header">
+                    <h2>${student.name}</h2>
+                    <p>${student.speciality}</p>
+                </div>
+                <div class="modal-info">
+                    <div class="info-item"><span>ID: </span><strong>${student.id}</strong></div>
+                    <div class="info-item"><span>Телефон: </span><strong>${student.phone ?? ""}</strong></div>
+                    <div class="info-item"><span>Email: </span><strong>${student.email ?? ""}</strong></div>
+                    <div class="info-item"><span>Город: </span><strong>${student.city ?? ""}</strong></div>
+                    <div class="info-item"><span>Специальность: </span><strong>${student.speciality ?? ""}</strong></div>
+                    <div class="info-item"><span>Язык: </span><strong>${student.language ?? ""}</strong></div>
+                    <div class="info-item"><span>Формат обучения: </span><strong>${student.format ?? ""}</strong></div>
+                    <div class="info-item"><span>Курс: </span><strong>${student.course ?? ""}</strong></div>
+                    <div class="info-item"><span>Дата рождения: </span><strong>${student.birthDate ?? ""}</strong></div>
+                    <div class="info-item"><span>Технологии: </span><strong>${(student.technologies || []).join(", ")}</strong></div>
+                </div>
+            `;
+            document.getElementById("details-modal").classList.add("active");
+            document.body.style.overflow = "hidden";
+        };
+
+        window.closeModal = function (event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById("details-modal").classList.remove("active");
+            document.body.style.overflow = "";
+        };
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") closeModal();
+        });
+
+        window.deleteStudent = async function (id) {
+            if (!confirm("Удалить это резюме?")) return;
+
+            try {
+                const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+                const response = await fetch(`?handler=Delete&id=${id}`, {
+                    method: "POST",
+                    headers: {
+                        "RequestVerificationToken": token ?? "",
+                        "Accept": "application/json"
+                    }
+                });
+                if (!response.ok) throw new Error("HTTP " + response.status);
+
+                const result = await response.json();
+                if (result.success) {
+                    status.style.color = "#2a9d3f";
+                    status.textContent = "Резюме удалено";
+                    await loadMyStudents(); // Перезагружаем список
+                } else {
+                    status.style.color = "#d9534f";
+                    status.textContent = result.message || "Не удалось удалить";
+                }
+            } catch (err) {
+                console.error(err);
+                status.style.color = "#d9534f";
+                status.textContent = "Ошибка удаления: " + err.message;
+            }
+        };
+    });
+</script>
