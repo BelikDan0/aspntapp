@@ -1,0 +1,51 @@
+@page
+@model ProfileModel
+@{
+    ViewData["Title"] = "Мой профиль";
+}
+
+<div class="form-container">
+    <h1>Мой профиль</h1>
+    <p class="description">Управление личными данными аккаунта</p>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div style="background: #e6fbfd; color: #0097a7; padding: 15px; border-radius: 10px; margin-bottom: 20px; text-align: center; font-weight: 600;">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        <div class="form-group">
+            <label asp-for="Input.FullName">ФИО</label>
+            <input asp-for="Input.FullName" placeholder="Иванов Иван Иванович" />
+            <span asp-validation-for="Input.FullName" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Input.Email">Email (Логин)</label>
+            <input asp-for="Input.Email" placeholder="email@example.com" />
+            <span asp-validation-for="Input.Email" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Input.PhoneNumber">Номер телефона</label>
+            <input asp-for="Input.PhoneNumber" placeholder="+7 (999) 123-45-67" />
+            <span asp-validation-for="Input.PhoneNumber" class="field-validation-error"></span>
+        </div>
+
+        <button class="form-button" type="submit">
+            Сохранить изменения
+        </button>
+        
+        <a class="clear-form-button" asp-page="/MyResumes" style="display:block; text-align:center; text-decoration:none; line-height:1.5;">
+            Перейти к моим резюме
+        </a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

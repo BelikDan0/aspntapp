@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity; // <-- Добавлено
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using aspnetWebApp.Models;
@@ -12,8 +13,14 @@ namespace aspnetWebApp.Pages;
 public class CreateResumeModel : PageModel
 {
     private readonly ApplicationDbContext _db;
+    private readonly UserManager<ApplicationUser> _userManager; // <-- Добавлено
 
-    public CreateResumeModel(ApplicationDbContext db) => _db = db;
+    // Обновленный конструктор
+    public CreateResumeModel(ApplicationDbContext db, UserManager<ApplicationUser> userManager) 
+    {
+        _db = db;
+        _userManager = userManager;
+    }
 
     [BindProperty] public string Name { get; set; } = "";
     [BindProperty] public string Phone { get; set; } = "";
@@ -26,7 +33,18 @@ public class CreateResumeModel : PageModel
     [BindProperty] public string BirthDate { get; set; } = "";
     [BindProperty] public string[] Technologies { get; set; } = Array.Empty<string>();
 
-    public void OnGet() { }
+    // Заменили void OnGet() на async Task OnGetAsync()
+    public async Task OnGetAsync() 
+    {
+        var user = await _userManager.GetUserAsync(User);
+        if (user != null)
+        {
+            // Подставляем данные из профиля (Identity)
+            Name = user.FullName ?? ""; 
+            Phone = user.PhoneNumber ?? "";
+            Email = user.Email ?? "";
+        }
+    }
 
     // POST: создание резюме (вызывается из fetch в CreateResume.cshtml)
     public async Task<IActionResult> OnPostAsync()
