@@ -1,24 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\106010190\\Desktop\\actualasp\\aspntapp\\aspnetWebApp.csproj": {}
+    "E:\\vois\\aspntapp\\aspnetWebApp.csproj": {}
   },
   "projects": {
-    "C:\\Users\\106010190\\Desktop\\actualasp\\aspntapp\\aspnetWebApp.csproj": {
+    "E:\\vois\\aspntapp\\aspnetWebApp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\106010190\\Desktop\\actualasp\\aspntapp\\aspnetWebApp.csproj",
+        "projectUniqueName": "E:\\vois\\aspntapp\\aspnetWebApp.csproj",
         "projectName": "aspnetWebApp",
-        "projectPath": "C:\\Users\\106010190\\Desktop\\actualasp\\aspntapp\\aspnetWebApp.csproj",
-        "packagesPath": "C:\\Users\\106010190\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\106010190\\Desktop\\actualasp\\aspntapp\\obj\\",
+        "projectPath": "E:\\vois\\aspntapp\\aspnetWebApp.csproj",
+        "packagesPath": "C:\\Users\\Danya\\.nuget\\packages\\",
+        "outputPath": "E:\\vois\\aspntapp\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\106010190\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Users\\Danya\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -86,7 +82,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.400/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

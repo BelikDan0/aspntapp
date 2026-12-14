@@ -25,7 +25,6 @@ public class ResumesModel : PageModel
     }
 
     // POST: ?handler=Delete&id=5 — удаление с проверкой владельца
-    [Authorize]
     public async Task<IActionResult> OnPostDeleteAsync(int id)
     {
         var student = await _db.Students.FindAsync(id);

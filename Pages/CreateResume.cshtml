@@ -12,17 +12,17 @@
 
         <div class="form-group">
             <label>Имя-фамилия:</label>
-            <input type="text" name="Name" placeholder="Введите имя" required>
+            <input type="text" name="Name" value="@Model.Name" placeholder="Введите имя" required>
         </div>
 
         <div class="form-group">
             <label>Номер телефона:</label>
-            <input type="tel" name="Phone" placeholder="+7" required>
+            <input type="tel" name="Phone" value="@Model.Phone" placeholder="+7" required>
         </div>
 
         <div class="form-group">
             <label>Email:</label>
-            <input type="email" name="Email" placeholder="email@example.com" required>
+            <input type="email" name="Email" value="@Model.Email" placeholder="email@example.com" required>
         </div>
 
         <div class="form-group">
@@ -123,6 +123,7 @@
             <div class="info-item"><strong>Город:</strong> <span id="result-city"></span></div>
             <div class="info-item"><strong>Специальность:</strong> <span id="result-speciality"></span></div>
             <div class="info-item"><strong>Язык:</strong> <span id="result-language"></span></div>
+            <div class="info-item"><strong>Формат обучения:</strong> <span id="result-format"></span></div>
             <div class="info-item"><strong>Курс:</strong> <span id="result-course"></span></div>
             <div class="info-item"><strong>Дата рождения:</strong> <span id="result-birthdate"></span></div>
             <div class="info-item"><strong>Технологии:</strong> <span id="result-technologies"></span></div>
@@ -175,8 +176,9 @@
                 document.getElementById("result-email").textContent = data.email ?? "Не указано";
                 document.getElementById("result-city").textContent = data.city ?? "Не указано";
                 document.getElementById("result-speciality").textContent = data.speciality ?? "Не указано";
-                document.getElementById("result-language").textContent = data.language ?? "Не указано";
-                document.getElementById("result-course").textContent = data.course ?? "Не указано";
+                document.getElementById("result-language").textContent = data.language || "Не указано";
+                document.getElementById("result-format").textContent = data.format || "Не указано";
+                document.getElementById("result-course").textContent = data.course || "Не указано";
                 document.getElementById("result-birthdate").textContent = data.birthDate ?? "Не указано";
                 document.getElementById("result-technologies").textContent =
                     Array.isArray(data.technologies) && data.technologies.length

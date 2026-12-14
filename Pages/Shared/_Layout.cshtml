@@ -21,13 +21,12 @@
             <li class="nav-item">
                 <a class="nav-link" asp-page="/Resumes">Резюме</a>
             </li>
-            @if (User.Identity?.IsAuthenticated == true){
-{
+            @if (User.Identity?.IsAuthenticated == true)
+            {
                 <li class="nav-item">
                     <a class="nav-link" asp-page="/MyResumes">Мои резюме</a>
                 </li>
             }
-}
             @* <li class="nav-item">
                 <a class="nav-link" href="/Vacancys">Вакансии</a>
             </li> *@
@@ -44,13 +43,13 @@
             <!-- ✅ ДОБАВЛЕННЫЙ БЛОК АВТОРИЗАЦИИ (ВХОД / ВЫХОД) ✅ -->
             @if (User.Identity?.IsAuthenticated == true)
             {
-                <li class="nav-item d-flex align-items-center">
-                    <span class="nav-link text-muted" style="cursor: default; font-weight: 500;">
+                <li class="nav-item nav-user">
+                    <span class="nav-greeting">
                         Привет, @User.Identity.Name!
                     </span>
                     <!-- Форма для безопасного выхода через POST-запрос -->
-                    <form method="post" asp-page="/Account/Logout" class="d-inline ms-2">
-                        <button type="submit" class="btn btn-sm btn-outline-danger" style="padding: 4px 12px; border-radius: 4px;">
+                    <form method="post" asp-page="/Account/Logout" class="nav-logout-form">
+                        <button type="submit" class="nav-logout-btn">
                             Выйти
                         </button>
                     </form>
